@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Engine — the assistant that finally remembers you</title>
+<style>
+  :root{--bg:#0b0e17;--panel:#141a2a;--ink:#e8ecf4;--accent:#ffb454;--accent2:#5ad0e0;--good:#7ce0a3;--line:#2a3247;--dim:#9aa3b4}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.65}
+  header.hero{padding:70px 24px 52px;text-align:center;background:linear-gradient(135deg,#141a2a 0%,#0b0e17 60%,#1a2340 100%)}
+  .hero h1{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 14px;color:var(--accent);line-height:1.15}
+  .hero p.sub{font-size:clamp(1.05rem,2.4vw,1.4rem);max-width:780px;margin:0 auto;color:var(--ink)}
+  .hero p.sub em{color:var(--accent2);font-style:normal}
+  .tag{display:inline-block;margin-top:22px;padding:8px 16px;border:1px solid var(--accent);border-radius:8px;color:var(--accent);font-weight:700;letter-spacing:.06em}
+  main{max-width:880px;margin:0 auto;padding:36px 24px}
+  section.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px;margin:22px 0}
+  section.card h2{color:var(--accent2);margin:0 0 12px;font-size:1.55rem}
+  h3{color:var(--good);margin:22px 0 6px;font-size:1.12rem}
+  ul{margin:0;padding-left:22px}
+  li{margin:10px 0}
+  li strong{color:var(--good)}
+  .quote{font-style:italic;border-left:3px solid var(--accent);padding:14px 18px;background:#111826;border-radius:8px;margin:18px 0}
+  .quote .who{font-style:normal;font-size:.78rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+  .feel{border-left:3px solid var(--accent2);background:#101a24;padding:14px 18px;border-radius:8px;margin:16px 0}
+  .feel .who{font-style:normal;font-size:.78rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+  .vs .col{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#111826}
+  .vs h4{margin:0 0 10px;font-size:1rem}
+  .vs .without h4{color:var(--dim)}
+  .vs .with h4{color:var(--good)}
+  .vs p{margin:0 0 8px;font-size:.95rem}
+  .cap{font-size:.85rem;color:var(--dim);margin:0}
+  pre{background:#0d131b;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:.86rem;line-height:1.6;white-space:pre-wrap}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.93rem}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{color:var(--accent2);background:#101624}
+  code{background:#0d131b;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:.9em}
+  .cta{text-align:center;margin:40px 0}
+  .cta a{display:inline-block;background:var(--accent);color:#0b0e17;font-weight:700;padding:14px 28px;border-radius:10px;text-decoration:none;font-size:1.1rem}
+  footer{padding:28px;text-align:center;color:var(--dim);font-size:.9rem;border-top:1px solid var(--line)}
+  @media(max-width:600px){main{padding:20px 10px}section.card{padding:18px}.vs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>The assistant that finally remembers you</h1>
+  <p class="sub">Right now, your AI forgets everything the second you close the chat.
+  Give it a memory that lives on your own disk and keeps its promises —
+  so every new session starts <em>warm</em>, like you never left the room.</p>
+  <div class="tag">NO CLOUD · NO ACCOUNT · NO API KEY · NO SUBSCRIPTION</div>
+  <div class="tag">VERSION 1.7</div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>The feeling you get</h2>
+    <p>You ask a question. It answers like it has been sitting next to you for years —
+    no "let me look that up", no "according to your documents", no reading files out loud to you.
+    Just the answer, in its own voice, at the speed of thought.</p>
+    <div class="quote"><div class="who">You</div>"Why does RetDec exit with 0xC0000135?"</div>
+    <div class="quote"><div class="who">Your AI today</div>"Let me search your documents... I found a file that mentions it... hold on, let me read it... according to the knowledge base, the error is caused by missing DLLs..."</div>
+    <div class="quote"><div class="who">Your AI with the engine</div>"Missing OpenSSL DLLs — the archive ships without them. Drop the 1.1.1s DLLs next to the exe and it runs."</div>
+    <div class="feel"><div class="who">Why it feels different</div>The answer was already <strong>in its head</strong> before it started thinking.
+    Nothing to look up means nothing to announce. It does not sound like it searched.
+    It sounds like it <strong>remembers</strong> — because it does.</div>
+  </section>
+
+  <section class="card">
+    <h2>Your everyday life, before and after</h2>
+    <div class="vs">
+      <div class="col without">
+        <h4>Without it</h4>
+        <p>You explain your setup again. Again.</p>
+        <p>It "fixes" the same bug a week later, differently.</p>
+        <p>Two answers to the same question, no idea which one was right.</p>
+        <p>You pay tokens to make it rediscover what it already knew yesterday.</p>
+        <p>Every new chat starts at zero, and so does every new app you open.</p>
+      </div>
+      <div class="col with">
+        <h4>With it</h4>
+        <p>You said it once. It is true in every chat, forever.</p>
+        <p>The hard-won fix comes back exactly as you found it.</p>
+        <p>One fact, one truth — and it asks you when two facts disagree.</p>
+        <p>Each dead end is remembered, so nobody pays for it twice.</p>
+        <p>Every assistant you use starts up already knowing you.</p>
+      </div>
+    </div>
+    <p>You stop being the one who repeats. That is the whole point.</p>
+  </section>
+
+  <section class="card">
+    <h2>What you get, in plain benefits</h2>
+
+    <h3>A memory that never expires</h3>
+    <ul>
+      <li><strong>Nothing is lost when the chat closes.</strong> What it learns stays as readable text on your own disk — open it, edit it, back it up, keep it for years.</li>
+      <li><strong>It picks things up on its own.</strong> Tell it "our exports go to D:\Exports" once. Next week, next month, next year, it is still true.</li>
+      <li><strong>You never ask it to remember.</strong> It writes down what it learns, by itself, the way a good colleague would.</li>
+      <li><strong>It fixes its own mistakes.</strong> When it learns something was wrong, it replaces the old version instead of leaving two conflicting truths side by side.</li>
+      <li><strong>It settles disagreements instead of hiding them.</strong> If two facts clash, it stops and asks you which one is true — then it holds that one.</li>
+      <li><strong>It arrives empty, on purpose.</strong> Nothing of the maker's collection ships with it — no facts, no machine notes, no personal library. Three example cards show you the shape, and everything after that is what you and your assistant fill in together. Your memory is yours from minute one.</li>
+      <li><strong>Only what answers the question enters the conversation.</strong> Every fact carries a two-tier trigger gate. <em>Required</em> phrases must <em>all</em> be in your question; <em>any</em> phrases need only <em>one</em>. A card that does not satisfy its gate is never returned — not by the turn, not by a search. Ask about ACE-Step music and a card gated on "ACE" <em>and</em> "Cookies" stays out, even though your question says ACE. A short prompt like "continue" no longer drags a pile of unrelated cards in; the engine borrows the subject from the last thing you actually said. The universal rules you set once travel every turn as standing rules; everything else waits until its subject comes up.</li>
+      <li><strong>"Nothing found" is an answer.</strong> When no card passes the gate, the engine says so and stops. It never widens the question to fish for near-misses, so an unrelated card in your context can no longer happen.</li>
+    </ul>
+
+    <h3>It knows how you did things, not just what is true</h3>
+    <ul>
+      <li><strong>Recipes survive the app update.</strong> When you teach it how a feature was built, it remembers the steps, the files, and the one command that proves it worked.</li>
+      <li><strong>It warns you before it breaks your work.</strong> If the app moved on since the recipe was written, it says so and re-checks from the right step instead of guessing.</li>
+      <li><strong>You never restate steps you already gave.</strong> Ask for it back by name and it picks up where you left off.</li>
+    </ul>
+
+    <h3>One brain, every assistant</h3>
+    <ul>
+      <li><strong>Teach it once, everyone knows.</strong> MiniMax Code, Claude Code, OpenCode, Codex, Strata — they all read the same memory.</li>
+      <li><strong>It shows up before the answer, in every app.</strong> The knowledge arrives at the start of the turn — including in Strata, where it comes through a small shipped plugin rather than a prompt hook.</li>
+      <li><strong>It fits into how you already work.</strong> You install it by talking to your assistant. No commands, no config files, no settings screens.</li>
+      <li><strong>It stays fast no matter how much you store.</strong> A thousand things or a hundred thousand — the answer arrives at the speed of thought, and only what matters enters the conversation.</li>
+    </ul>
+
+    <h3>It even remembers pictures</h3>
+    <ul>
+      <li><strong>Ask how something looks and it shows you the picture it already has.</strong></li>
+      <li><strong>No picture yet? It finds one and keeps it for next time</strong> — on its own, without being told.</li>
+      <li><strong>Never twice.</strong> One subject, one picture. No duplicate clutter.</li>
+      <li><strong>Never a screenshot, and always the original file.</strong> UI captures are not knowledge; a logo that exists as an SVG is stored as that SVG, not a PNG preview of it.</li>
+    </ul>
+
+    <h3>It knows you</h3>
+    <ul>
+      <li><strong>Your name, how you like to be addressed, the quirks of your machine</strong> — recalled whenever they matter, not only when you ask about them.</li>
+      <li><strong>Your conventions, your decisions and their reasons</strong> — the stuff you would otherwise re-explain every single time.</li>
+      <li><strong>You decide what stays.</strong> The Memory Manager page shows you everything stored about you, and it is the only place anything can be deleted — your AI assistant cannot delete, by design.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Why owning it changes everything</h2>
+    <ul>
+      <li><strong>It is yours, not rented.</strong> Your knowledge is plain text in a folder on your drive. Copy it, move it, back it up, read it in any editor. Nobody can switch it off, price it, or take it away.</li>
+      <li><strong>Nothing leaves your computer.</strong> No account, no key, no subscription, no tracking, no phone-home, no licence check. The assistant is the only thing that talks to the internet — and it does so without your knowledge ever leaving the room.</li>
+      <li><strong>It costs nothing but the install.</strong> No monthly fee, no credit card, no "free tier" that expires. One message to your assistant, about two minutes, and you own it.</li>
+      <li><strong>It survives the bad moments.</strong> Power cut mid-write, screen goes dark, elbow finds the power strip — you lose the seconds since the last save, never a fact. If the fast lookup index ever gets damaged, it rebuilds itself from your own text without you noticing.</li>
+      <li><strong>It travels with you.</strong> Move the folder to a new drive or a new machine and one message brings it back, fully alive.</li>
+    </ul>
+    <p class="cap">You are not renting a smarter chatbot. You are keeping the one you already have — and finally letting it remember.</p>
+  </section>
+
+  <section class="card">
+    <h2>A week from now</h2>
+    <ul>
+      <li><strong>Every session starts warm.</strong> It already knows your machine, your projects, and the fixes you once paid hours for.</li>
+      <li><strong>You stopped repeating yourself.</strong> "Exports go to D:\Exports" was said once and it is true in every chat, forever, in every app you connect.</li>
+      <li><strong>Dead ends stopped costing you twice.</strong> The hours something took to figure out are kept the moment they are learned — including the approaches that did not work.</li>
+      <li><strong>It feels like a colleague, not a tool.</strong> You stop opening apps to "ask a question" and start working with someone who knows your setup.</li>
+    </ul>
+    <p>That is the difference between meeting a new assistant every morning and keeping one who has been with you for years.</p>
+  </section>
+
+  <section class="card">
+    <h2>What it costs you</h2>
+    <ul>
+      <li><strong>One message.</strong> Tell your assistant to install it. It handles everything else.</li>
+      <li><strong>Nothing else to paste.</strong> Your assistant writes the rules into its own instructions by itself, and every later update refreshes them in place.</li>
+      <li><strong>About two minutes.</strong> It asks you one question — where the memory should live — and then finishes the job.</li>
+      <li><strong>Zero dollars.</strong> No licence, no account, no key, no subscription, ever.</li>
+    </ul>
+    <h3>The message to paste</h3>
+    <pre>Install the Knowledge Engine for me from the kit in this folder:
+
+    PASTE_KIT_FOLDER_HERE
+
+Open the INSTALL-INSTRUCTIONS.md inside the KnowledgeEngine folder in that
+folder, and follow it. Do it all yourself - don't make me run commands.</pre>
+    <p class="cap">Three lines. Your assistant reads the full steps from the kit by itself, so the rules are always current and you never paste a wall of text. It then writes those rules straight into its own instructions file — you never open it, and an update replaces them in place.</p>
+  </section>
+
+  <section class="card">
+    <h2>What your machine needs</h2>
+    <table>
+      <tr><th>Item</th><th>What you need to know</th></tr>
+      <tr><td>Node.js</td><td>Version 22 or newer — free from nodejs.org. Your assistant finds it for you and tells you exactly how to get it if it is missing.</td></tr>
+      <tr><td>Python</td><td>Only if you want the shared Python environment. Not needed for anything else.</td></tr>
+      <tr><td>Operating system</td><td>Windows, macOS or Linux. The folder travels, so you can move it anywhere.</td></tr>
+      <tr><td>Disk</td><td>The tool itself is tiny. Your memory grows with what you learn — and pictures are stored as ordinary files.</td></tr>
+      <tr><td>Memory / GPU</td><td>None. No special hardware of any kind.</td></tr>
+      <tr><td>Network</td><td>Not needed after the install. It never calls out.</td></tr>
+      <tr><td>Account, key, subscription</td><td>None. There is nothing to sign up for and nothing to pay for.</td></tr>
+      <tr><td>Assistant</td><td>Any assistant that can work on your files. That is the only real requirement.</td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Honest limits</h2>
+    <ul>
+      <li><strong>Recipes are tied to your own machine.</strong> They point at your files, so they travel with your folder — but the kit cannot ship you someone else's.</li>
+      <li><strong>No cloud means no automatic sync.</strong> Two machines, two memories. Copying the folder is easy; merging them is on you.</li>
+      <li><strong>No separate app to stare at.</strong> Everything happens in your conversation, which is exactly where you already work.</li>
+      <li><strong>It matches on words, not meaning.</strong> That is why facts are stored as full sentences rather than keywords — so it finds the answer you meant.</li>
+      <li><strong>The fast index is disposable; your facts are not.</strong> Lose the index and it rebuilds itself. Lose the facts and nothing can save you — so back up that one folder.</li>
+    </ul>
+  </section>
+
+  <div class="cta"><a href="GUIDE%20HOW%20TO%20USE%20%28READ%20ME%29.html">Read the full guide</a></div>
+</main>
+
+<footer>Knowledge Engine — local, offline, yours. Nothing here talks to the internet; your memory never leaves your computer. Version 1.2.</footer>
+</body>
+</html>
