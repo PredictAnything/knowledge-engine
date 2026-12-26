@@ -38,21 +38,40 @@
   code{background:#0d131b;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:.9em}
   .cta{text-align:center;margin:40px 0}
   .cta a{display:inline-block;background:var(--accent);color:#0b0e17;font-weight:700;padding:14px 28px;border-radius:10px;text-decoration:none;font-size:1.1rem}
+  .hero img.logo{max-width:560px;width:82%;display:block;margin:0 auto 20px}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0 4px}
+  .gallery figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0d131b}
+  .gallery img{width:100%;display:block}
+  .gallery figcaption{padding:10px 14px;font-size:.85rem;color:var(--dim)}
   footer{padding:28px;text-align:center;color:var(--dim);font-size:.9rem;border-top:1px solid var(--line)}
-  @media(max-width:600px){main{padding:20px 10px}section.card{padding:18px}.vs{grid-template-columns:1fr}}
+  @media(max-width:600px){main{padding:20px 10px}section.card{padding:18px}.vs{grid-template-columns:1fr}.gallery{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="hero">
+  <img class="logo" src="images/knowledge-engine-logo-lockup.png" alt="Knowledge Engine — local memory for every AI assistant">
   <h1>The assistant that finally remembers you</h1>
   <p class="sub">Right now, your AI forgets everything the second you close the chat.
   Give it a memory that lives on your own disk and keeps its promises —
   so every new session starts <em>warm</em>, like you never left the room.</p>
   <div class="tag">NO CLOUD · NO ACCOUNT · NO API KEY · NO SUBSCRIPTION</div>
-  <div class="tag">VERSION 1.7</div>
+  <div class="tag">VERSION 1.9</div>
 </header>
 
 <main>
+  <section class="card">
+    <h2>See it in one minute</h2>
+    <p class="cap">Six pictures of what the engine does, from the product page. The kit itself arrives empty, on purpose — everything below is what you and your assistant fill in together.</p>
+    <div class="gallery">
+      <figure><img src="images/ke-card-cube.png" alt="I taught my agent to solve a Rubik's cube"><figcaption>I taught my agent to solve a Rubik's cube — photos in, shortest algorithm out, saved as a skill it reaches for on its own.</figcaption></figure>
+      <figure><img src="images/ke-card-teach.png" alt="Teach it once, it uses it on its own"><figcaption>Teach it a tool, a plugin, a repo, a skill — once. The next matching task arrives, the agent reaches for it without being asked.</figcaption></figure>
+      <figure><img src="images/ke-card-install.png" alt="Install is one message"><figcaption>Install is one message to your assistant. Two minutes, one question, no config files.</figcaption></figure>
+      <figure><img src="images/ke-card-hardware.png" alt="You don't need the smartest AI to get the best of AI"><figcaption>You don't need the smartest AI to get the best of AI. 32 GB of RAM and a mid-range GPU ran all of this on a small local model.</figcaption></figure>
+      <figure><img src="images/ke-card-library.png" alt="Feed it a library, it keeps only what's new"><figcaption>Feed it a whole library. It records only what is not already in the model's training data — depth, not noise.</figcaption></figure>
+      <figure><img src="images/ke-card-everyapp.png" alt="One brain, every app"><figcaption>One brain, every app. What you taught in one assistant is true in all of them — and your recipes survive updates.</figcaption></figure>
+    </div>
+  </section>
+
   <section class="card">
     <h2>The feeling you get</h2>
     <p>You ask a question. It answers like it has been sitting next to you for years —
