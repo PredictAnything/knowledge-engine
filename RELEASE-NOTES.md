@@ -1,5 +1,68 @@
 # Knowledge Engine - Release Notes
 
+## Version 1.9 (kit build 2026-12-25) - it remembers the decision, not just the words
+
+**What was wrong:** the recall was 100% lexical, and four filters each dropped the card that
+mattered. A DSH session asked the agent to "make sure the ai that makes a music works"; the
+decision "that app folder was DELETED and must never be recreated" was stored, and it did not
+arrive. Measured: 18 content terms produced **8 candidates, 0 of them about the app**. The
+cause was four separate mechanisms - the gate was a literal string match, the card had to share a
+title word with the prompt, BM25 was dominated by high-frequency words ("video" 289 cards,
+"plugin" 131, "check" 135) while "music" (44) never reached the floor, and the coverage bar
+counted every content term while `termDocumentFrequencies()` stopped after 12 tokens, so the
+tail of every prompt was treated as *specific* and could never be covered. A registration gap
+made it worse: the second harness saw 15 of the 21 skills, so it never even offered the skill
+whose description carries the deletion note.
+
+**What was added:**
+
+- **A local, CPU-only embedding runtime.** `bge-small-en-v1.5`, int8 ONNX, one thread, no CUDA
+  provider - measured **103.2 MB** resident (the ceiling is 200 MB), so the GPU stays with the
+  renderers. It builds a vector index of 1331 cards, 6702 gate phrases and 73 skill descriptions
+  in about nine minutes. When it is down, the recall degrades to word matching and the turn
+  continues normally: a card is never invisible because a vector failed.
+- **Recall is now words AND meaning.** The lexical ranking (BM25 over the prompt's *specific*
+  terms only) and the semantic ranking are fused with reciprocal rank fusion. The `required` tier
+  of the gate stays **literal** - a semantic match never overrides a missing required phrase - and
+  the `any` tier is satisfied by a literal match *or* by meaning.
+- **Facts need a wording bridge; decisions travel by meaning.** A fact is admitted when the
+  prompt and the card share a rare word in the card's title or tags. A decision or constraint is
+  admitted on subject similarity alone, because a constraint is about a subject, not about a
+  question. That split is measured, not guessed: with bge-small the two relevant cards scored
+  0.657 / 0.666 while the noise cards scored 0.612-0.690 - the ranges overlap, so no absolute
+  cosine threshold can separate them.
+- **The guardrail lane.** Cards tagged `decision`, `constraint`, `preference`, `correction`,
+  `rule` or `lesson` are injected **before** the facts, uncapped, so the constraint is read
+  before the background. A decision stated once now reaches the prompt that describes the
+  situation instead of naming the rule.
+- **The correction lane.** "I told you", "as I said", "last time I", "we agreed" - the thresholds
+  relax for that turn and the decision is repeated back to the user, **even if it was already
+  injected earlier in the same conversation**.
+- **Standing rules travel as one line each.** Every standing rule now carries a `short` form,
+  and the block went from about **6,500 characters to 589**. The block is also uncapped now, so
+  the fourth rule is not silently dropped.
+- **The skill pointer arrives by meaning.** "The ai that makes a music" now surfaces the
+  `ace-music-v1-flash` skill in the first turn, in both harnesses - and the second harness links
+  all 21 of the Knowledge Engine's skills instead of 15.
+- **The failing conversation became the regression test.** The exact prompt, its negatives, the
+  forbidden titles and the guardrail and correction cases are permanent entries in the recall
+  corpus. Two of the planned negatives turned out to be wrong on measurement ("install the
+  ffmpeg skill" and "render my logo as a gif" do have a subject in the corpus), and the entries
+  now assert the real behaviour with the reason recorded.
+- **The turn got cheaper, measured.** A recall now costs **141 ms** of engine work; the rest of
+  a turn is Windows starting the process (323 ms for a bare `node -e 0`). Four things were
+  measured and fixed: the vector index is read as a float32 sidecar instead of being decoded
+  from float16 on every turn (474 ms to 90 ms), the loopback client no longer pays for
+  `fetch()`'s first-call connection pool, the shard runs its migrations once instead of on every
+  open, and the negative lane reads exactly the dead ends instead of running a second
+  full-text search over the whole corpus. The integrity check is remembered for ten minutes
+  instead of walking every page of a 30 MB shard on every process open.
+
+**For the user:** nothing to do. A decision you stated once is applied every time the situation
+recurs, in every harness, whether or not you repeat the subject.
+
+---
+
 ## Version 1.8 (kit build 2026-12-22) - nothing is capped, the gate is the filter, one delivery per conversation
 
 **What was wrong:** the engine decided how much the assistant got. `kb_search` returned five cards
@@ -168,8 +231,9 @@ prompt naming one app could pull in every procedure that shared a single common 
 - **The matching is word-based.** Terms are compared as whole words with light plural normalisation, so "map" no
   longer matches inside "company".
 
-**For the user:** nothing to do. The shared library that ships with the kit is already scoped, so the kit answers
-short prompts with silence instead of noise.
+**For the user:** nothing to do. (Historical: the sellable kit no longer ships any library -
+superseded 2026-12-23 by the owner rule that the kit arrives empty and buyers build their own
+memory.) The engine is scoped, so a fresh install answers short prompts with silence instead of noise.
 
 ---
 
@@ -289,7 +353,7 @@ is still written for you - by the assistant, not by you.
 **Product:** Knowledge Engine - a local, offline memory for AI assistants
 **Kit:** `KnowledgeEngine\` (engine + contract + installer), plus `GUIDE HOW TO USE (READ ME).html` and `KNOWLEDGE-ENGINE-AD.html`
 **Engine version reported by the MCP server:** `1.0.0`
-**License model:** the kit ships code, documentation and a shared library of general reference fact cards. The personal facts of the person who built it are not shipped: the `user` and `policy` topics are left out, and the shared cards are scrubbed of names and machine paths.
+**License model:** the kit ships code and documentation. A starter library of general reference fact cards was once bundled; it was removed from the sellable kit on 2026-12-23 (owner rule: buyers build their own memory) - the kit now arrives empty apart from three example cards. No personal facts of the maker ship: the `user` and `policy` topics were never included.
 
 ---
 
@@ -452,9 +516,10 @@ Facts are the easy half. The hard half is the recipe, and that is what stops you
 
 - Nothing leaves the computer. The engine, the server and the automatic recall make no network calls.
 - No account, no API key, no telemetry, no analytics, no licence server, no phone-home.
-- The kit ships the engine, the contract, the installer, the documentation and a shared library of general
-  reference facts - and no data of the person who made it: the personal `user` and `policy` topics are left out,
-  and the shipped cards carry no names and no machine paths.
+- The kit ships the engine, the contract, the installer and the documentation - and no data of the
+  person who made it: the personal `user` and `policy` topics are left out, and the kit arrives empty
+  apart from three example cards (the once-bundled starter library was removed 2026-12-23, owner rule:
+  buyers build their own memory).
 - Your facts are plain text in a folder you own. Copy it, back it up, move it, read it in any editor.
 
 ---
